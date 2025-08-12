@@ -1,0 +1,30 @@
+﻿@model ECommerce.Core.Domain.Product;
+
+<div class="col mb-4 mb-3  filter @Model.Category.Name.Replace(" ", "_")">
+    <div class="product-card position-relative">
+        <div class="card-img">
+            <img src="\ProductImages\@Model.Image" alt="product-item" class="product-image img-fluid">
+            <div class="cart-concern position-absolute d-flex justify-content-center">
+                <div class="cart-button d-flex gap-2 justify-content-center align-items-center">
+                    <button type="button" class="btn btn-light" onclick="AddToCart()">
+                        <svg class="shopping-carriage">
+                            <use xlink:href="#shopping-carriage"></use>
+                        </svg>
+                    </button>
+                    <button type="button" class="btn btn-light" onclick="showproductdetails(@Model.Id)">
+                        <svg class="quick-view">
+                            <use xlink:href="#quick-view"></use>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- cart-concern -->
+        </div>
+        <div class="card-detail d-flex justify-content-between align-items-center mt-3">
+            <h3 class="card-title fs-6 fw-normal m-0">
+                <a href="index.html">@Model.Name</a>
+            </h3>
+            <span class="card-price fw-bold">@Model.Price</span>
+        </div>
+    </div>
+</div>

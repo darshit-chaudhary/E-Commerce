@@ -1,0 +1,101 @@
+﻿@model IEnumerable<ECommerce.Core.Domain.Cart>
+@addTagHelper *,Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "ShowProductList";
+    var totalamount = Model.Sum(item => Convert.ToInt32(item.Price) + item.Quantity);
+    var index=0;
+}
+
+<!DOCTYPE>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>
+        Cart Summary
+    </title>
+    <style>
+        body {
+            font-family: Arial,sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+
+        .cart-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .item-quantity, item.price {
+            font-size: 14px;
+            margin-top: 5px;
+            color: #555;
+        }
+
+        .total-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .process-button {
+            background-color: green;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <form asp-area="StripePayment" asp-controller="CheckOut" asp-action="CheckOut" method="post">
+    <div class="cart-container">
+        <h2>Your Cart</h2>
+        @foreach (var item in Model)
+        {
+            <div class="cart-item">
+                <img src="@item.Image" alt="Product Image" style="height: 135px;width: 250;" />
+                <div class="item-details">
+                    <div class="item-name">Product Name:@item.ProductName</div>
+                    <div class="item-quantity">Quantity:@item.Quantity</div>
+                    <div class="item-price">Price:@item.Price</div>
+                </div>
+            </div>
+                <input type="hidden" name="cartData[@index].id" value="@item.Id"/>
+                <input type="hidden" name="cartData[@index].ProductName" value="@item.ProductName" />
+                <input type="hidden" name="cartData[@index].Quantity" value="@item.Quantity" />
+                <input type="hidden" name="cartData[@index].Image" value="@item.Image" />
+                <input type="hidden" name="cartData[@index].Price" value="@item.Price" />
+                index ++;
+            }
+        <div class="total-summary">
+            <button type="submit" class="process-button" >Proceed to Checkout</button>
+            <div>Total Amount:@totalamount</div>
+        </div>
+    </div>
+    </form>
+</body>
+</html>s

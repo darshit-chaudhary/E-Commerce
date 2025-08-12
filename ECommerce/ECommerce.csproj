@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Areas\CategoryDetails\**" />
+    <Compile Remove="Areas\Category\**" />
+    <Content Remove="Areas\CategoryDetails\**" />
+    <Content Remove="Areas\Category\**" />
+    <EmbeddedResource Remove="Areas\CategoryDetails\**" />
+    <EmbeddedResource Remove="Areas\Category\**" />
+    <None Remove="Areas\CategoryDetails\**" />
+    <None Remove="Areas\Category\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="10.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.11" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.11">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
+    <PackageReference Include="Stripe.net" Version="48.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ECommerce.Service\ECommerce.Service.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Areas\AddToCart\Data\" />
+    <Folder Include="Areas\AddToCart\Models\" />
+    <Folder Include="Areas\Admin\Controllers\" />
+    <Folder Include="Areas\Admin\Data\" />
+    <Folder Include="Areas\Admin\Models\" />
+    <Folder Include="Areas\Admin\Views\" />
+    <Folder Include="Areas\CategoriesDetails\Data\" />
+    <Folder Include="Areas\CategoriesDetails\Models\" />
+    <Folder Include="Areas\ProductDetails\Data\" />
+    <Folder Include="Areas\ProductDetails\Models\" />
+    <Folder Include="Areas\StripePayment\Data\" />
+  </ItemGroup>
+
+</Project>
